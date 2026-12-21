@@ -1,0 +1,129 @@
+Day 3 – Operators and Type Conversion
+1. Arithmetic operators
+
+a = 10
+b = 3
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a // b)
+print(a % b)
+print(a ** b)
+Output:
+13
+7
+30
+3.3333333333333335
+3
+1
+1000
+
+Operator
+Purpose
++
+Addition
+-
+Subtraction
+*
+Multiplication
+/
+Division
+//
+Floor division
+%
+Remainder
+**
+Power
+
+2. Comparison operators
+
+print(10 > 5)
+print(10 < 5)
+print(10 == 10)
+print(10 != 10)
+print(10 >= 10)
+print(10 <= 5)
+Output:
+True
+False
+True
+False
+True
+False
+3. Logical operators
+
+print(True and False)
+print(True or False)
+print(not True)
+Output:
+False
+True
+False
+4. Assignment operators
+
+x = 10
+x += 5
+print(x)
+x -= 3
+print(x)
+x *= 2
+print(x)
+Output:
+15
+12
+24
+5. Type conversion
+
+print(int("100"))
+print(float("10.5"))
+print(str(100))
+print(int(10.9))
+print(bool(0))
+print(bool(1))
+Output:
+100
+10.5
+100
+10
+False
+True
+Practice question 1
+Take two numbers from the user and perform arithmetic operations.
+Answer:
+
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+print("Addition:", a + b)
+print("Subtraction:", a - b)
+print("Multiplication:", a * b)
+print("Division:", a / b)
+Output:
+Enter first number: 20
+Enter second number: 10
+Addition: 30
+Subtraction: 10
+Multiplication: 200
+Division: 2.0
+This example assumes the second number is not zero.
+Practice question 2
+An AI model answers 90 out of 100 questions correctly. Calculate its accuracy.
+Answer:
+
+correct = 90
+total = 100
+accuracy = (correct / total) * 100
+print("Accuracy:", accuracy, "%")
+Output:
+Accuracy: 90.0 %
+Interview questions and answers
+Q1. Difference between / and //?
+/ performs normal division. // performs floor division.
+Q2. Difference between = and ==?
+= assigns a value. == compares values.
+Q3. What is type casting?
+Explicitly converting a value from one data type to another.
+Q4. What is the modulus operator?
+The % operator returns the remainder.
+Q5. What is the output of 2 ** 3?
+8

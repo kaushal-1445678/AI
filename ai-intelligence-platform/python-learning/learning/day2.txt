@@ -1,0 +1,140 @@
+Day 2 – Variables and Data Types
+
+1. Variables
+
+A variable is a name that refers to a value.
+
+```python
+name = "Kaushal"
+age = 26
+experience = 2.5
+
+print(name)
+print(age)
+print(experience)
+```
+
+Output:
+
+```text
+Kaushal
+26
+2.5
+```
+
+
+2. Data Types
+
+| Data type | Meaning | Example |
+| --- | --- | --- |
+| `str` | Text | `"Python"` |
+| `int` | Whole number | `26` |
+| `float` | Decimal number | `2.5` |
+| `bool` | True or false | `True` |
+| `list` | Ordered collection | `[1, 2, 3]` |
+| `tuple` | Immutable ordered sequence | `(1, 2, 3)` |
+| `set` | Collection of unique values | `{1, 2, 3}` |
+| `dict` | Key-value pairs | `{"age": 26}` |
+| `NoneType` | No value | `None` |
+
+
+3. Check Data Types
+
+```python
+print(type("Python"))
+print(type(26))
+print(type(2.5))
+print(type(True))
+print(type([1, 2]))
+print(type((1, 2)))
+print(type({1, 2}))
+print(type({"age": 26}))
+print(type(None))
+```
+
+Output:
+
+```text
+<class 'str'>
+<class 'int'>
+<class 'float'>
+<class 'bool'>
+<class 'list'>
+<class 'tuple'>
+<class 'set'>
+<class 'dict'>
+<class 'NoneType'>
+```
+
+
+4. Dynamic Typing
+
+Python allows a variable to refer to values of different types.
+
+```python
+value = 100
+print(type(value))
+
+value = "Hello"
+print(type(value))
+```
+
+Output:
+
+```text
+<class 'int'>
+<class 'str'>
+```
+
+
+Practice Question
+
+Create an AI model configuration using variables.
+
+Answer:
+
+```python
+model_name = "My AI Model"
+temperature = 0.7
+max_tokens = 1000
+is_active = True
+
+print(model_name)
+print(temperature)
+print(max_tokens)
+print(is_active)
+```
+
+Output:
+
+```text
+My AI Model
+0.7
+1000
+True
+```
+
+AI use case: Storing model names, prompts, token limits, and model configurations.
+
+
+Interview Questions and Answers
+
+Q1. What is a variable?
+
+A name that refers to an object or value.
+
+Q2. What is dynamic typing?
+
+The type of an object is determined at runtime, and variables do not require explicit type declarations.
+
+Q3. What is None?
+
+A special value representing the absence of a value.
+
+Q4. What is the difference between int and float?
+
+int stores whole numbers, while float represents floating-point numbers.
+
+Q5. How do you check a variable's data type?
+
+Using type().

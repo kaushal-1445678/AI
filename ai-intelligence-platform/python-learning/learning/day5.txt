@@ -1,0 +1,752 @@
+PYTHON FUNDAMENTALS
+DAY 5: CONDITIONAL STATEMENTS
+
+Conditional statements allow a program to make decisions. Python checks whether
+a condition is True or False, then runs the matching block of code.
+
+Everyday examples:
+• If a person is 18 or older, they may be eligible to vote.
+• If a password is correct, allow the user to continue.
+• If a user is an administrator, provide administrator access.
+
+LEARNING GOALS
+By the end of this lesson, you will be able to:
+• Use if, else, and elif to make decisions.
+• Compare values and combine conditions.
+• Understand indentation and nested conditions.
+• Apply conditionals to simple programs and AI use cases.
+
+────────────────────────────────────────────────────────────
+1. THE if STATEMENT
+────────────────────────────────────────────────────────────
+
+An if statement runs a block of code only when its condition is True.
+
+SYNTAX
+
+    if condition:
+        # Code to run when the condition is True
+
+EXAMPLE
+
+    age = 26
+
+    if age >= 18:
+        print("Adult")
+
+OUTPUT
+
+    Adult
+
+HOW IT WORKS
+• age >= 18 checks whether age is at least 18.
+• The condition is True, so Python runs the indented print() statement.
+• If the condition were False, Python would skip the block.
+
+────────────────────────────────────────────────────────────
+2. THE if-else STATEMENT
+────────────────────────────────────────────────────────────
+
+Use if-else when you want one block to run if a condition is True and another
+block to run if it is False.
+
+SYNTAX
+
+    if condition:
+        # Code to run when the condition is True
+    else:
+        # Code to run when the condition is False
+
+EXAMPLE
+
+    number = 7
+
+    if number % 2 == 0:
+        print("Even")
+    else:
+        print("Odd")
+
+OUTPUT
+
+    Odd
+
+HOW IT WORKS
+• The % operator (modulo) gives the remainder after division.
+• 7 % 2 is 1, so number % 2 == 0 is False.
+• Python runs the else block and prints "Odd".
+
+────────────────────────────────────────────────────────────
+3. THE if-elif-else STATEMENT
+────────────────────────────────────────────────────────────
+
+Use elif (short for "else if") to check additional conditions. Python evaluates
+the conditions from top to bottom and runs only the first matching block.
+
+SYNTAX
+
+    if condition_1:
+        # Code for condition_1
+    elif condition_2:
+        # Code for condition_2
+    else:
+        # Code when none of the conditions are True
+
+EXAMPLE
+
+    marks = 85
+
+    if marks >= 90:
+        print("Grade A")
+    elif marks >= 75:
+        print("Grade B")
+    elif marks >= 60:
+        print("Grade C")
+    else:
+        print("Grade D")
+
+OUTPUT
+
+    Grade B
+
+HOW IT WORKS
+• 85 >= 90 is False, so Python checks the next condition.
+• 85 >= 75 is True, so Python prints "Grade B".
+• Python skips the remaining conditions.
+
+────────────────────────────────────────────────────────────
+4. NESTED if STATEMENTS
+────────────────────────────────────────────────────────────
+
+A nested if statement is an if statement inside another if statement. It is
+useful when one check should happen only after another check succeeds.
+
+EXAMPLE
+
+    is_logged_in = True
+    is_admin = True
+
+    if is_logged_in:
+        if is_admin:
+            print("Admin access granted")
+        else:
+            print("User access granted")
+    else:
+        print("Please log in")
+
+OUTPUT
+
+    Admin access granted
+
+HOW IT WORKS
+1. Python checks whether the user is logged in.
+2. Because that condition is True, Python checks whether the user is an admin.
+3. Both conditions are True, so admin access is granted.
+
+────────────────────────────────────────────────────────────
+5. COMPARISON OPERATORS
+────────────────────────────────────────────────────────────
+
+Comparison operators compare values. A comparison evaluates to True or False.
+
+Operator | Meaning | Example | Result
+== | Equal to | 10 == 10 | True
+!= | Not equal to | 10 != 5 | True
+> | Greater than | 10 > 5 | True
+< | Less than | 10 < 5 | False
+>= | Greater than or equal to | 10 >= 10 | True
+<= | Less than or equal to | 5 <= 10 | True
+
+EXAMPLE
+
+    a = 10
+    b = 20
+
+    print(a == b)
+    print(a != b)
+    print(a > b)
+    print(a < b)
+    print(a >= b)
+    print(a <= b)
+
+OUTPUT
+
+    False
+    True
+    False
+    True
+    False
+    True
+
+IMPORTANT
+• = assigns a value to a variable.
+• == compares two values.
+
+────────────────────────────────────────────────────────────
+6. LOGICAL OPERATORS
+────────────────────────────────────────────────────────────
+
+Logical operators combine conditions or reverse a condition.
+
+Operator | Meaning
+and | True only when both conditions are True.
+or | True when at least one condition is True.
+not | Reverses a Boolean value: True becomes False, and vice versa.
+
+EXAMPLE
+
+    age = 26
+    has_id = True
+
+    print(age >= 18 and has_id)
+    print(age >= 18 or has_id)
+    print(not has_id)
+
+OUTPUT
+
+    True
+    True
+    False
+
+Using and
+
+    age = 26
+    has_id = True
+
+    if age >= 18 and has_id:
+        print("Entry allowed")
+    else:
+        print("Entry denied")
+
+OUTPUT
+
+    Entry allowed
+
+Using or
+
+    is_admin = False
+    is_manager = True
+
+    if is_admin or is_manager:
+        print("Access granted")
+    else:
+        print("Access denied")
+
+OUTPUT
+
+    Access granted
+
+Using not
+
+    is_logged_in = False
+
+    if not is_logged_in:
+        print("Please log in")
+
+OUTPUT
+
+    Please log in
+
+────────────────────────────────────────────────────────────
+7. TERNARY CONDITIONAL EXPRESSION
+────────────────────────────────────────────────────────────
+
+A ternary expression is a compact way to choose between two values based on a
+condition. Use it for simple choices; use a regular if-else statement when the
+logic is more complex.
+
+SYNTAX
+
+    value_if_true if condition else value_if_false
+
+EXAMPLE
+
+    age = 26
+    result = "Adult" if age >= 18 else "Minor"
+    print(result)
+
+OUTPUT
+
+    Adult
+
+The same logic written with if-else:
+
+    age = 26
+
+    if age >= 18:
+        result = "Adult"
+    else:
+        result = "Minor"
+
+    print(result)
+
+OUTPUT
+
+    Adult
+
+────────────────────────────────────────────────────────────
+8. INDENTATION
+────────────────────────────────────────────────────────────
+
+Indentation means the spaces at the beginning of a line. Python uses indentation
+to determine which statements belong to a block. Use four spaces for each
+indentation level; do not mix tabs and spaces.
+
+CORRECT
+
+    age = 26
+
+    if age >= 18:
+        print("Adult")
+
+OUTPUT
+
+    Adult
+
+INCORRECT
+
+    age = 26
+
+    if age >= 18:
+    print("Adult")
+
+The incorrect example raises an IndentationError because the print() statement
+is not indented inside the if block.
+
+════════════════════════════════════════════════════════════
+PRACTICE QUESTIONS AND ANSWERS
+════════════════════════════════════════════════════════════
+
+PRACTICE 1: FIND THE LARGEST OF THREE NUMBERS
+
+    a = 10
+    b = 30
+    c = 20
+
+    if a >= b and a >= c:
+        print(a)
+    elif b >= a and b >= c:
+        print(b)
+    else:
+        print(c)
+
+OUTPUT
+
+    30
+
+The program first checks whether a is largest, then checks b. If neither is
+largest, c is largest.
+
+PRACTICE 2: CREATE A SIMPLE RULE-BASED CHATBOT
+
+    message = input("You: ").strip().lower()
+
+    if message == "hello":
+        print("Bot: Hello!")
+    elif message == "what is ai":
+        print("Bot: AI means Artificial Intelligence.")
+    elif message == "bye":
+        print("Bot: Goodbye!")
+    else:
+        print("Bot: I don't understand.")
+
+SAMPLE OUTPUTS
+
+    You: what is ai
+    Bot: AI means Artificial Intelligence.
+
+    You: hello
+    Bot: Hello!
+
+    You: bye
+    Bot: Goodbye!
+
+    You: what is python
+    Bot: I don't understand.
+
+HOW IT WORKS
+1. input() reads a message from the user.
+2. strip() removes spaces from the beginning and end of the message.
+3. lower() converts the message to lowercase.
+4. The conditional statements choose a response.
+
+NOTE
+This is a rule-based chatbot. It is not an LLM-powered chatbot.
+
+PRACTICE 3: CHECK WHETHER A NUMBER IS POSITIVE, NEGATIVE, OR ZERO
+
+    number = -10
+
+    if number > 0:
+        print("Positive")
+    elif number < 0:
+        print("Negative")
+    else:
+        print("Zero")
+
+OUTPUT
+
+    Negative
+
+PRACTICE 4: CHECK A USERNAME AND PASSWORD
+
+    username = "admin"
+    password = "admin123"
+
+    if username == "admin" and password == "admin123":
+        print("Login successful")
+    else:
+        print("Invalid credentials")
+
+OUTPUT
+
+    Login successful
+
+SECURITY NOTE
+This is only a learning example. Real applications should not store passwords
+directly in source code.
+
+PRACTICE 5: CHECK VOTING AGE
+
+    age = 26
+
+    if age >= 18:
+        print("Eligible to vote based on age")
+    else:
+        print("Not eligible to vote based on age")
+
+OUTPUT
+
+    Eligible to vote based on age
+
+════════════════════════════════════════════════════════════
+CONDITIONALS IN AI APPLICATIONS
+════════════════════════════════════════════════════════════
+
+Conditional statements are used in many software and AI workflows, including:
+1. Selecting an AI model for a task.
+2. Validating a user's request.
+3. Checking authentication and user permissions.
+4. Choosing a chatbot response.
+5. Checking uploaded file types.
+6. Handling API errors.
+7. Interpreting an AI model's confidence score.
+8. Selecting tools or controlling an AI agent's workflow.
+
+AI EXAMPLE 1: SELECT AN AI MODEL
+
+    task = "image"
+
+    if task == "text":
+        print("Use Text AI Model")
+    elif task == "image":
+        print("Use Vision AI Model")
+    elif task == "audio":
+        print("Use Audio AI Model")
+    else:
+        print("Unsupported task")
+
+OUTPUT
+
+    Use Vision AI Model
+
+AI EXAMPLE 2: VALIDATE USER INPUT
+
+    message = "   "
+
+    if message.strip() == "":
+        print("Please enter a valid message")
+    else:
+        print("Processing AI request")
+
+OUTPUT
+
+    Please enter a valid message
+
+AI EXAMPLE 3: CHECK AN AI CONFIDENCE SCORE
+
+    confidence = 0.85
+
+    if confidence >= 0.90:
+        print("High confidence")
+    elif confidence >= 0.70:
+        print("Medium confidence")
+    else:
+        print("Low confidence")
+
+OUTPUT
+
+    Medium confidence
+
+AI EXAMPLE 4: CHECK A FILE EXTENSION
+
+    filename = "document.pdf"
+
+    if filename.endswith(".pdf"):
+        print("Process PDF document")
+    elif filename.endswith(".txt"):
+        print("Process text document")
+    elif filename.endswith(".docx"):
+        print("Process Word document")
+    else:
+        print("Unsupported file type")
+
+OUTPUT
+
+    Process PDF document
+
+PRODUCTION NOTE
+Checking a filename extension alone does not verify a file's contents. A
+production application should validate the actual file as well.
+
+════════════════════════════════════════════════════════════
+INTERVIEW QUESTIONS AND ANSWERS
+════════════════════════════════════════════════════════════
+
+Q1. What does elif mean in Python?
+
+Answer:
+elif means "else if". It checks another condition when the preceding conditions
+in the same if block are False.
+
+Example:
+
+    number = 0
+
+    if number > 0:
+        print("Positive")
+    elif number == 0:
+        print("Zero")
+    else:
+        print("Negative")
+
+Output:
+
+    Zero
+
+Q2. Is an else block mandatory?
+
+Answer:
+No. An else block is optional. An if statement can be used on its own.
+
+Example:
+
+    age = 26
+
+    if age >= 18:
+        print("Adult")
+
+Output:
+
+    Adult
+
+Q3. What is a nested if statement?
+
+Answer:
+A nested if statement is an if statement inside another if statement.
+
+Example:
+
+    age = 26
+    has_id = True
+
+    if age >= 18:
+        if has_id:
+            print("Entry allowed")
+
+Output:
+
+    Entry allowed
+
+Q4. Can a program have multiple elif statements?
+
+Answer:
+Yes. You can use multiple elif statements after an if statement.
+
+Example:
+
+    number = 2
+
+    if number == 1:
+        print("One")
+    elif number == 2:
+        print("Two")
+    elif number == 3:
+        print("Three")
+    else:
+        print("Other number")
+
+Output:
+
+    Two
+
+Q5. What is a ternary conditional expression?
+
+Answer:
+It is a compact, single-line expression that chooses one of two values based on
+a condition.
+
+Example:
+
+    age = 26
+    result = "Adult" if age >= 18 else "Minor"
+    print(result)
+
+Output:
+
+    Adult
+
+Q6. What is the difference between = and ==?
+
+Answer:
+• = assigns a value to a variable.
+• == compares two values and evaluates to True or False.
+
+Example:
+
+    number = 10
+
+    print(number == 10)
+    print(number == 20)
+
+Output:
+
+    True
+    False
+
+Q7. What is the difference between and and or?
+
+Answer:
+• and is True only when both conditions are True.
+• or is True when at least one condition is True.
+
+Example:
+
+    print(True and False)
+    print(True or False)
+
+Output:
+
+    False
+    True
+
+Q8. What is the difference between if and elif?
+
+Answer:
+• if starts a conditional block.
+• elif checks another condition if the preceding conditions in that block are
+  False.
+
+Q9. What happens when multiple elif conditions could be True?
+
+Answer:
+Python runs the first matching block and skips the remaining elif and else
+blocks.
+
+Example:
+
+    number = 20
+
+    if number > 10:
+        print("Greater than 10")
+    elif number > 5:
+        print("Greater than 5")
+    else:
+        print("Other number")
+
+Output:
+
+    Greater than 10
+
+Q10. How are multiple if statements different from if-elif statements?
+
+Answer:
+Multiple if statements are checked independently. In an if-elif structure, only
+the first matching block runs.
+
+Example 1: Independent if statements
+
+    number = 20
+
+    if number > 10:
+        print("Greater than 10")
+
+    if number > 5:
+        print("Greater than 5")
+
+Output:
+
+    Greater than 10
+    Greater than 5
+
+Example 2: if-elif structure
+
+    number = 20
+
+    if number > 10:
+        print("Greater than 10")
+    elif number > 5:
+        print("Greater than 5")
+
+Output:
+
+    Greater than 10
+
+Q11. Why is indentation important in Python?
+
+Answer:
+Indentation tells Python which statements belong to a code block. Incorrect
+indentation can cause an IndentationError or change how a program behaves.
+
+Q12. What are truthy and falsy values?
+
+Answer:
+Truthy values behave like True in a condition. Falsy values behave like False.
+
+Common falsy values include:
+• False
+• None
+• 0 and 0.0
+• Empty strings, such as ""
+• Empty lists, such as []
+• Empty dictionaries, such as {}
+• Empty tuples, such as ()
+
+Example:
+
+    print(bool(0))
+    print(bool(10))
+    print(bool(""))
+    print(bool("Python"))
+    print(bool(None))
+    print(bool([]))
+
+Output:
+
+    False
+    True
+    False
+    True
+    False
+    False
+
+════════════════════════════════════════════════════════════
+DAY 5: QUICK REVISION
+════════════════════════════════════════════════════════════
+
+Concept | Purpose
+if | Runs a block when a condition is True.
+else | Runs when the preceding if condition is False.
+elif | Checks another condition in the same conditional block.
+Nested if | Checks a condition inside another conditional block.
+and | Requires both conditions to be True.
+or | Requires at least one condition to be True.
+not | Reverses a Boolean value.
+Ternary | Chooses between two values in one expression.
+Indentation | Defines which statements belong to a code block.
+Truthy | A value that behaves like True in a condition.
+Falsy | A value that behaves like False in a condition.
+
+KEY TAKEAWAY
+Use if, elif, and else to direct a program's flow. Write clear conditions,
+indent code consistently, and choose the simplest structure that expresses the
+decision.

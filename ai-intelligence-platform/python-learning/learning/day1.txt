@@ -1,0 +1,151 @@
+Phase 1 – Python Fundamentals
+Day 1 – Introduction to Python
+Python is a programming language used to develop software, automate tasks,
+process data, and build AI applications.
+
+
+1. Print Function
+
+The print() function displays information on the screen.
+
+Example:
+
+```python
+print("Hello World")
+print("I am learning Python for AI")
+print(10 + 20)
+```
+
+Output:
+
+```text
+Hello World
+I am learning Python for AI
+30
+```
+
+
+2. Comments
+
+Comments explain code; Python does not execute them.
+
+Example:
+
+```python
+# This is a comment
+print("Hello Python")
+```
+
+Output:
+
+```text
+Hello Python
+```
+
+
+3. Input Function
+
+The input() function takes text input from the user.
+
+Example:
+
+```python
+name = input("Enter your name: ")
+print("Hello", name)
+```
+
+Output:
+
+```text
+Enter your name: Kaushal
+Hello Kaushal
+```
+
+
+4. Indentation
+
+Python uses indentation (spaces or a tab) to define blocks of code.
+By convention, use four spaces for each indentation level.
+
+Example:
+
+```python
+if True:
+    print("Welcome to Python")
+    print("Let's learn AI")
+```
+
+Output:
+
+```text
+Welcome to Python
+Let's learn AI
+```
+
+
+Practice Question 1
+
+Write a program that prints a name, profession, and career goal.
+
+Answer:
+
+```python
+print("Name: Kaushal")
+print("Profession: Software Developer")
+print("Goal: AI Engineer")
+```
+
+Output:
+
+```text
+Name: Kaushal
+Profession: Software Developer
+Goal: AI Engineer
+```
+
+
+Practice Question 2
+
+Take a question from the user and display it.
+
+Answer:
+
+```python
+question = input("Ask me anything: ")
+print("Your question is:", question)
+```
+
+Output:
+
+```text
+Ask me anything: What is AI?
+Your question is: What is AI?
+```
+
+AI use case: Accepting user prompts and displaying chatbot responses.
+
+
+Interview Questions and Answers
+
+Q1. What is Python?
+
+Python is a high-level, general-purpose, dynamically typed programming language.
+
+Q2. Why is Python popular for AI?
+
+Python is easy to learn and provides powerful libraries, including NumPy,
+Pandas, PyTorch, and scikit-learn.
+
+Q3. Is Python case-sensitive?
+
+Yes. `name` and `Name` are two different variable names.
+
+Q4. Is Python compiled or interpreted?
+
+Python is generally considered an interpreted language. CPython compiles source
+code into bytecode and executes that bytecode using a virtual machine.
+
+Q5. What is the return type of input()?
+
+The input() function returns a string (`str`).
+

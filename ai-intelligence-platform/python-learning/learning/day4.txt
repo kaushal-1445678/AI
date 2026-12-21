@@ -1,0 +1,347 @@
+# Day 4 – Strings and String Methods
+
+A string is a sequence of characters used to represent text.
+In Python, strings are written inside single or double quotes.
+
+Example:
+```python
+name = "Python"
+print(name)
+```
+
+Output:
+```
+Python
+```
+
+## 1. String Indexing
+
+Indexing is used to access individual characters of a string.
+
+- Positive indexing starts from 0.
+- Negative indexing starts from -1 (the last character).
+
+```python
+message = "Python"
+
+print(message[0])
+print(message[1])
+print(message[-1])
+print(message[-2])
+```
+
+Output:
+```
+P
+y
+n
+o
+```
+
+### Indexing Table
+
+| Character      | P  | y  | t  | h  | o  | n  |
+|----------------|----|----|----|----|----|----|
+| Positive Index | 0  | 1  | 2  | 3  | 4  | 5  |
+| Negative Index | -6 | -5 | -4 | -3 | -2 | -1 |
+
+## 2. String Slicing
+
+String slicing is used to extract a specific portion of a string.
+
+Syntax:
+```python
+string[start:end:step]
+```
+
+- start: Starting index (included).
+- end: Ending index (excluded).
+- step: Gap between characters.
+
+Example:
+```python
+text = "Python"
+
+print(text[0:3])
+print(text[2:])
+print(text[:4])
+print(text[::-1])
+```
+
+Output:
+```
+Pyt
+thon
+Pyth
+nohtyP
+```
+
+Explanation:
+
+- text[0:3] → Characters from index 0 to 2.
+- text[2:]  → Characters from index 2 to the end.
+- text[:4]  → Characters from index 0 to 3.
+- text[::-1] → Reverses the entire string.
+
+## 3. Important String Methods
+
+String methods are built-in functions used to perform
+different operations on strings.
+
+```python
+text = "Hello Python"
+
+print(text.lower())
+print(text.upper())
+print(text.replace("Python", "AI"))
+print(text.split())
+print(text.find("Python"))
+print(text.count("o"))
+print(text.startswith("Hello"))
+print(text.endswith("Python"))
+print(len(text))
+```
+
+Output:
+```
+hello python
+HELLO PYTHON
+Hello AI
+['Hello', 'Python']
+6
+2
+True
+True
+12
+```
+
+### String Methods Summary
+
+| Method/Function | Purpose                          |
+|-----------------|----------------------------------|
+| lower()         | Converts text to lowercase       |
+| upper()         | Converts text to uppercase       |
+| replace()       | Replaces specific text           |
+| split()         | Divides a string into a list     |
+| find()          | Returns the first matching index |
+| count()         | Counts occurrences               |
+| startswith()    | Checks the starting text         |
+| endswith()      | Checks the ending text           |
+| len()           | Returns the total character count|
+| strip()         | Removes surrounding whitespace   |
+
+Note: len() is a built-in function, not a string method.
+The find() method returns -1 if the text is not found.
+
+## 4. Remove Unnecessary Spaces
+
+The strip() method removes unnecessary whitespace
+from the beginning and end of a string.
+
+```python
+text = "   Hello AI   "
+
+print(text.strip())
+```
+
+Output:
+```
+Hello AI
+```
+
+Other related methods:
+
+- strip(): Removes whitespace from both sides.
+- lstrip(): Removes whitespace from the left side.
+- rstrip(): Removes whitespace from the right side.
+
+## 5. F-Strings
+
+F-strings are used to insert variables and expressions
+directly inside a string.
+
+Example:
+```python
+name = "Kaushal"
+age = 26
+
+print(f"My name is {name} and I am {age} years old.")
+```
+
+Output:
+```
+My name is Kaushal and I am 26 years old.
+```
+
+Explanation:
+
+- Place f before the quotation marks.
+- Write variable names inside curly brackets {}.
+- Python automatically inserts their values.
+
+---
+
+# Practice Questions and Answers
+
+## Practice Question 1
+
+Reverse a string.
+
+Answer:
+```python
+text = "Artificial"
+
+print(text[::-1])
+```
+
+Output:
+```
+laicifitrA
+```
+
+## Practice Question 2
+
+Clean a user's message, convert it into lowercase,
+and count the total number of words.
+
+Answer:
+```python
+message = "   WHAT IS ARTIFICIAL INTELLIGENCE   "
+
+clean_message = message.strip().lower()
+
+print(clean_message)
+print("Words:", len(clean_message.split()))
+```
+
+Output:
+```
+what is artificial intelligence
+Words: 4
+```
+
+Explanation:
+
+1. strip() removes unnecessary surrounding spaces.
+2. lower() converts the message into lowercase.
+3. split() converts the message into a list of words.
+4. len() counts the total number of words.
+
+---
+
+# AI Use Cases
+
+Strings are very important in Artificial Intelligence.
+
+They are used for:
+
+1. Cleaning user prompts.
+2. Processing PDF and document text.
+3. Developing AI chatbots.
+4. Natural Language Processing (NLP).
+5. Preparing text for AI models.
+6. Extracting important information from documents.
+7. Creating dynamic prompts using f-strings.
+
+Example:
+```python
+user_question = "   WHAT IS MACHINE LEARNING?   "
+
+clean_question = user_question.strip().lower()
+
+prompt = f"Explain this question: {clean_question}"
+
+print(prompt)
+```
+
+Output:
+```
+Explain this question: what is machine learning?
+```
+
+---
+
+# Interview Questions and Answers
+
+## Q1. Are strings mutable in Python?
+
+Answer:
+
+No. Strings are immutable, which means their characters
+cannot be modified in place after creation.
+
+However, we can assign a new string to the same variable.
+
+## Q2. What is string slicing?
+
+Answer:
+
+String slicing is the process of extracting a specific
+portion of a string using indexes.
+
+Example:
+```python
+text = "Python"
+
+print(text[0:3])
+```
+
+Output:
+```
+Pyt
+```
+
+## Q3. What is the difference between split() and strip()?
+
+Answer:
+
+- split() divides a string into a list.
+- strip() removes surrounding whitespace by default.
+
+Example:
+```python
+text = "   Hello Python   "
+
+print(text.split())
+print(text.strip())
+```
+
+Output:
+```
+['Hello', 'Python']
+Hello Python
+```
+
+## Q4. What is an f-string?
+
+Answer:
+
+An f-string is a formatted string that allows us to insert
+variables and expressions directly inside a string.
+
+Example:
+```python
+name = "Kaushal"
+
+print(f"Hello, {name}")
+```
+
+Output:
+```
+Hello, Kaushal
+```
+
+## Q5. How do you reverse a string in Python?
+
+Answer:
+
+We can reverse a string using slicing with a step of -1.
+
+```python
+print("Python"[::-1])
+```
+
+Output:
+```
+nohtyP
+```
