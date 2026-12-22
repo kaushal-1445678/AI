@@ -1,0 +1,1098 @@
+🐍 DAY 7 – LISTS IN PYTHON
+Python for AI Engineering | Beginner to Advanced
+
+🎯 Learning Objectives
+By the end of Day 7, you will understand:
+Creating and accessing lists.
+Positive and negative indexing.
+Updating, adding and removing elements.
+Important list methods.
+List slicing and iteration.
+Searching, sorting and copying lists.
+Nested lists and list comprehension.
+Practical applications of lists in AI.
+
+📘 1. Introduction to Lists
+A list is a collection of multiple values stored in a single variable.
+A Python list is similar to an array in JavaScript.
+Without a list:
+language1 = "Python"
+language2 = "Java"
+language3 = "JavaScript"
+With a list:
+languages = ["Python", "Java", "JavaScript"]
+
+print(languages)
+Output:
+['Python', 'Java', 'JavaScript']
+Characteristics of Lists
+Property
+Description
+Ordered
+Elements maintain their order
+Mutable
+Elements can be modified
+Indexed
+Elements can be accessed using indexes
+Duplicates
+Duplicate values are allowed
+Mixed data types
+Different data types can be stored
+Dynamic
+Size can increase or decrease
+
+Example:
+data = [10, "Python", True, 3.14, 10]
+
+print(data)
+print(type(data))
+Output:
+[10, 'Python', True, 3.14, 10]
+<class 'list'>
+
+💻 2. Creating Lists
+There are different ways to create lists in Python.
+Python Code:
+empty_list = []
+numbers = [10, 20, 30]
+languages = ["Python", "Java"]
+mixed_list = [10, "AI", True]
+values = list(range(1, 6))
+
+print(empty_list)
+print(numbers)
+print(languages)
+print(mixed_list)
+print(values)
+Output:
+[]
+[10, 20, 30]
+['Python', 'Java']
+[10, 'AI', True]
+[1, 2, 3, 4, 5]
+
+📘 3. Accessing List Elements – Indexing
+Indexing allows us to access individual elements of a list.
+Positive indexing starts from 0.
+Negative indexing starts from -1.
+Python Code:
+languages = ["Python", "Java", "JavaScript"]
+
+print(languages)
+print(languages[0])
+print(languages[1])
+print(languages[-1])
+print(languages[-2])
+print(len(languages))
+Output:
+['Python', 'Java', 'JavaScript']
+Python
+Java
+JavaScript
+Java
+3
+Indexing Table
+Element
+Python
+Java
+JavaScript
+Positive index
+0
+1
+2
+Negative index
+-3
+-2
+-1
+
+💡 Remember: The last positive index is always len(list) - 1.
+
+✏️ 4. Updating List Elements
+Lists are mutable, which means we can change their elements after creation.
+Python Code:
+numbers = [10, 20, 30]
+
+numbers[1] = 50
+
+print(numbers)
+Output:
+[10, 50, 30]
+Explanation: The element at index 1 changes from 20 to 50.
+Updating Multiple Elements
+numbers = [10, 20, 30, 40, 50]
+
+numbers[1:3] = [100, 200]
+
+print(numbers)
+Output:
+[10, 100, 200, 40, 50]
+
+🛠️ 5. Important List Methods
+List methods are built-in operations used to manipulate lists.
+5.1 append() – Add an Element
+Adds one element at the end of a list.
+numbers = [10, 20, 30]
+
+numbers.append(40)
+
+print(numbers)
+Output:
+[10, 20, 30, 40]
+5.2 extend() – Add Multiple Elements
+Adds all elements from another iterable to the end of the list.
+numbers = [10, 20, 30]
+
+numbers.extend([40, 50])
+
+print(numbers)
+Output:
+[10, 20, 30, 40, 50]
+5.3 insert() – Add at a Specific Index
+Syntax: list.insert(index, value)
+numbers = [10, 20, 30]
+
+numbers.insert(1, 15)
+
+print(numbers)
+Output:
+[10, 15, 20, 30]
+5.4 remove() – Remove by Value
+Removes the first occurrence of a specified value.
+numbers = [10, 20, 30, 20]
+
+numbers.remove(20)
+
+print(numbers)
+Output:
+[10, 30, 20]
+5.5 pop() – Remove by Index
+Removes and returns an element. By default, it removes the last element.
+numbers = [10, 20, 30, 40]
+
+removed = numbers.pop()
+
+print(removed)
+print(numbers)
+Output:
+40
+[10, 20, 30]
+Removing a specific index:
+numbers = [10, 20, 30, 40]
+
+removed = numbers.pop(1)
+
+print(removed)
+print(numbers)
+Output:
+20
+[10, 30, 40]
+5.6 reverse() – Reverse a List
+Reverses the current order of elements.
+numbers = [10, 20, 30]
+
+numbers.reverse()
+
+print(numbers)
+Output:
+[30, 20, 10]
+5.7 sort() – Sort a List
+Sorts the original list in ascending order by default.
+numbers = [50, 10, 40, 20, 30]
+
+numbers.sort()
+
+print(numbers)
+Output:
+[10, 20, 30, 40, 50]
+Descending order:
+numbers = [50, 10, 40, 20, 30]
+
+numbers.sort(reverse=True)
+
+print(numbers)
+Output:
+[50, 40, 30, 20, 10]
+5.8 clear() – Remove All Elements
+numbers = [10, 20, 30]
+
+numbers.clear()
+
+print(numbers)
+Output:
+[]
+5.9 count() – Count Occurrences
+Returns how many times a value appears in a list.
+numbers = [10, 20, 10, 30, 10]
+
+print(numbers.count(10))
+Output:
+3
+5.10 index() – Find an Element's Index
+Returns the index of the first matching element.
+languages = ["Python", "Java", "JavaScript"]
+
+print(languages.index("Java"))
+Output:
+1
+5.11 copy() – Copy a List
+Creates a shallow copy of a list.
+original = [10, 20, 30]
+
+duplicate = original.copy()
+duplicate.append(40)
+
+print(original)
+print(duplicate)
+Output:
+[10, 20, 30]
+[10, 20, 30, 40]
+5.12 del – Delete Elements
+The del statement removes elements using their indexes or slices.
+numbers = [10, 20, 30, 40, 50]
+
+del numbers[1]
+
+print(numbers)
+
+del numbers[1:3]
+
+print(numbers)
+Output:
+[10, 30, 40, 50]
+[10, 50]
+Note: del is a Python statement, not a list method.
+
+📊 6. List Methods – Quick Reference
+Method
+Purpose
+append(value)
+Adds one element
+extend(iterable)
+Adds multiple elements
+insert(index, value)
+Adds an element at a specific index
+remove(value)
+Removes the first matching value
+pop(index)
+Removes and returns an element
+reverse()
+Reverses the original list
+sort()
+Sorts the original list
+clear()
+Removes all elements
+count(value)
+Counts occurrences
+index(value)
+Finds the first matching index
+copy()
+Creates a shallow copy
+del
+Deletes elements by index or slice
+
+
+✂️ 7. List Slicing
+Slicing allows us to extract a portion of a list.
+Syntax:
+list[start:end:step]
+
+Parameter
+Meaning
+start
+Starting index (included)
+end
+Ending index (excluded)
+step
+Gap between elements
+
+Python Code:
+numbers = [10, 20, 30, 40, 50]
+
+print(numbers[1:4])
+print(numbers[:3])
+print(numbers[2:])
+print(numbers[::2])
+print(numbers[::-1])
+print(numbers[-3:])
+Output:
+[20, 30, 40]
+[10, 20, 30]
+[30, 40, 50]
+[10, 30, 50]
+[50, 40, 30, 20, 10]
+[30, 40, 50]
+Slicing Explanation
+Expression
+Result
+numbers[1:4]
+Elements from index 1 to 3
+numbers[:3]
+First three elements
+numbers[2:]
+Elements from index 2 onward
+numbers[::2]
+Every second element
+numbers[::-1]
+Reversed list
+numbers[-3:]
+Last three elements
+
+
+🔄 8. Iterating Over a List
+We can use loops to access each element of a list.
+Method 1 – Using a For Loop
+languages = ["Python", "Java", "JavaScript"]
+
+for language in languages:
+    print(language)
+Output:
+Python
+Java
+JavaScript
+Method 2 – Using Indexes
+languages = ["Python", "Java", "JavaScript"]
+
+for i in range(len(languages)):
+    print(i, languages[i])
+Output:
+0 Python
+1 Java
+2 JavaScript
+Method 3 – Using enumerate()
+The enumerate() function provides both the index and the value.
+languages = ["Python", "Java", "JavaScript"]
+
+for index, language in enumerate(languages):
+    print(index, language)
+Output:
+0 Python
+1 Java
+2 JavaScript
+💡 Best Practice: Use enumerate() when you need both the index and the element.
+
+🔍 9. Searching Elements in a List
+The in and not in operators check whether an element exists in a list.
+Python Code:
+languages = ["Python", "Java", "JavaScript"]
+
+print("Python" in languages)
+print("C++" in languages)
+print("C++" not in languages)
+Output:
+True
+False
+True
+Example with a condition:
+languages = ["Python", "Java", "JavaScript"]
+
+if "Python" in languages:
+    print("Python is available")
+else:
+    print("Python is not available")
+Output:
+Python is available
+
+🧮 10. Important Built-in Functions
+Python provides several built-in functions that work with lists.
+numbers = [10, 50, 20, 30]
+
+print("Length:", len(numbers))
+print("Maximum:", max(numbers))
+print("Minimum:", min(numbers))
+print("Sum:", sum(numbers))
+print("Average:", sum(numbers) / len(numbers))
+print("Sorted:", sorted(numbers))
+Output:
+Length: 4
+Maximum: 50
+Minimum: 10
+Sum: 110
+Average: 27.5
+Sorted: [10, 20, 30, 50]
+
+Function
+Purpose
+len()
+Returns the number of elements
+max()
+Returns the largest element
+min()
+Returns the smallest element
+sum()
+Calculates the sum
+sorted()
+Returns a new sorted list
+enumerate()
+Provides index and value
+list()
+Creates a list from an iterable
+
+
+➕ 11. List Concatenation and Repetition
+Concatenation (+)
+Combines two lists into a new list.
+a = [10, 20]
+b = [30, 40]
+
+result = a + b
+
+print(result)
+Output:
+[10, 20, 30, 40]
+Repetition (*)
+Repeats the elements of a list.
+numbers = [1, 2]
+
+print(numbers * 3)
+Output:
+[1, 2, 1, 2, 1, 2]
+
+📋 12. Copying Lists – Reference vs Copy
+This is a very important Python and interview concept.
+Method 1 – Direct Assignment
+a = [10, 20, 30]
+
+b = a
+b.append(40)
+
+print(a)
+print(b)
+Output:
+[10, 20, 30, 40]
+[10, 20, 30, 40]
+Explanation: Both variables refer to the same list object. Changing one affects the other.
+Method 2 – Using copy()
+a = [10, 20, 30]
+
+b = a.copy()
+b.append(40)
+
+print(a)
+print(b)
+Output:
+[10, 20, 30]
+[10, 20, 30, 40]
+Method 3 – Using Slicing
+a = [10, 20, 30]
+
+b = a[:]
+b.append(40)
+
+print(a)
+print(b)
+Output:
+[10, 20, 30]
+[10, 20, 30, 40]
+
+Approach
+Creates a new list?
+b = a
+No
+b = a.copy()
+Yes, shallow copy
+b = a[:]
+Yes, shallow copy
+b = list(a)
+Yes, shallow copy
+
+Important: A shallow copy does not independently copy nested mutable objects.
+
+🧩 13. Nested Lists
+A nested list is a list containing other lists.
+It is useful for representing matrices, tables and datasets.
+Python Code:
+matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+
+print(matrix[0])
+print(matrix[1])
+print(matrix[0][1])
+print(matrix[2][2])
+Output:
+[1, 2, 3]
+[4, 5, 6]
+2
+9
+Matrix Representation
+Row / Column
+Column 0
+Column 1
+Column 2
+Row 0
+1
+2
+3
+Row 1
+4
+5
+6
+Row 2
+7
+8
+9
+
+Iterating Over a Nested List
+matrix = [
+    [1, 2],
+    [3, 4]
+]
+
+for row in matrix:
+    for value in row:
+        print(value)
+Output:
+1
+2
+3
+4
+AI application: Representing numerical datasets, matrices, images and embeddings.
+
+⚡ 14. List Comprehension
+List comprehension is a shorter and cleaner way to create a new list.
+Traditional Approach
+squares = []
+
+for i in range(1, 6):
+    squares.append(i * i)
+
+print(squares)
+Output:
+[1, 4, 9, 16, 25]
+Using List Comprehension
+squares = [i * i for i in range(1, 6)]
+
+print(squares)
+Output:
+[1, 4, 9, 16, 25]
+Syntax
+[expression for item in iterable]
+List Comprehension with a Condition
+numbers = [1, 2, 3, 4, 5, 6]
+
+even_numbers = [n for n in numbers if n % 2 == 0]
+
+print(even_numbers)
+Output:
+[2, 4, 6]
+List Comprehension with If-Else
+numbers = [1, 2, 3, 4, 5]
+
+result = [
+    "Even" if n % 2 == 0 else "Odd"
+    for n in numbers
+]
+
+print(result)
+Output:
+['Odd', 'Even', 'Odd', 'Even', 'Odd']
+AI application: Cleaning datasets, filtering invalid records and transforming text.
+
+📝 PRACTICE QUESTIONS & SOLUTIONS
+Five comprehensive questions covering all major concepts taught today.
+
+Question 1 – List Creation, Indexing, Updating and Slicing
+Create a list of five numbers. Perform the following operations:
+Print the first and last elements.
+Update the second element to 100.
+Print the first three elements.
+Print the last three elements.
+Reverse the list using slicing.
+Print its length, maximum, minimum, sum and average.
+Check whether 100 exists in the list.
+Answer:
+numbers = [10, 20, 30, 40, 50]
+
+print("First:", numbers[0])
+print("Last:", numbers[-1])
+
+numbers[1] = 100
+
+print("Updated:", numbers)
+print("First three:", numbers[:3])
+print("Last three:", numbers[-3:])
+print("Reversed:", numbers[::-1])
+
+print("Length:", len(numbers))
+print("Maximum:", max(numbers))
+print("Minimum:", min(numbers))
+print("Sum:", sum(numbers))
+print("Average:", sum(numbers) / len(numbers))
+
+print("Contains 100:", 100 in numbers)
+Output:
+First: 10
+Last: 50
+Updated: [10, 100, 30, 40, 50]
+First three: [10, 100, 30]
+Last three: [30, 40, 50]
+Reversed: [50, 40, 30, 100, 10]
+Length: 5
+Maximum: 100
+Minimum: 10
+Sum: 230
+Average: 46.0
+Contains 100: True
+Concepts covered: Creation, indexing, updating, slicing, membership operators and built-in functions.
+
+Question 2 – Perform All Important List Operations
+Start with the list [10, 20, 30]. Add, insert, remove, sort, reverse, copy and clear its elements using the appropriate list methods. Also demonstrate concatenation, repetition and deletion.
+Answer:
+numbers = [10, 20, 30]
+
+numbers.append(40)
+print("Append:", numbers)
+
+numbers.extend([50, 60])
+print("Extend:", numbers)
+
+numbers.insert(1, 15)
+print("Insert:", numbers)
+
+numbers.remove(20)
+print("Remove:", numbers)
+
+print("Popped:", numbers.pop())
+print("After pop:", numbers)
+
+numbers.reverse()
+print("Reverse:", numbers)
+
+numbers.sort()
+print("Sort:", numbers)
+
+print("Count of 30:", numbers.count(30))
+print("Index of 40:", numbers.index(40))
+
+duplicate = numbers.copy()
+print("Copy:", duplicate)
+
+del duplicate[0]
+print("After del:", duplicate)
+
+print("Concatenation:", duplicate + [60])
+print("Repetition:", [1, 2] * 2)
+
+numbers.clear()
+print("Clear:", numbers)
+print("Copied list:", duplicate)
+Output:
+Append: [10, 20, 30, 40]
+Extend: [10, 20, 30, 40, 50, 60]
+Insert: [10, 15, 20, 30, 40, 50, 60]
+Remove: [10, 15, 30, 40, 50, 60]
+Popped: 60
+After pop: [10, 15, 30, 40, 50]
+Reverse: [50, 40, 30, 15, 10]
+Sort: [10, 15, 30, 40, 50]
+Count of 30: 1
+Index of 40: 3
+Copy: [10, 15, 30, 40, 50]
+After del: [15, 30, 40, 50]
+Concatenation: [15, 30, 40, 50, 60]
+Repetition: [1, 2, 1, 2]
+Clear: []
+Copied list: [15, 30, 40, 50]
+Concepts covered: All 11 list methods, del, concatenation, repetition and copying.
+
+Question 3 – Filter, Transform and Sort a Dataset
+Given a list of numbers:
+Extract all even numbers.
+Extract all odd numbers.
+Calculate the square of each number.
+Classify each number as Even or Odd.
+Create a sorted list without modifying the original.
+Print each element with its index.
+Answer:
+numbers = [5, 2, 8, 1, 6, 3]
+
+even = [n for n in numbers if n % 2 == 0]
+odd = [n for n in numbers if n % 2 != 0]
+squares = [n * n for n in numbers]
+
+labels = [
+    "Even" if n % 2 == 0 else "Odd"
+    for n in numbers
+]
+
+print("Even:", even)
+print("Odd:", odd)
+print("Squares:", squares)
+print("Labels:", labels)
+print("Sorted:", sorted(numbers))
+print("Original:", numbers)
+
+for index, value in enumerate(numbers):
+    print(index, value)
+Output:
+Even: [2, 8, 6]
+Odd: [5, 1, 3]
+Squares: [25, 4, 64, 1, 36, 9]
+Labels: ['Odd', 'Even', 'Even', 'Odd', 'Even', 'Odd']
+Sorted: [1, 2, 3, 5, 6, 8]
+Original: [5, 2, 8, 1, 6, 3]
+0 5
+1 2
+2 8
+3 1
+4 6
+5 3
+Concepts covered: List comprehension, conditions, filtering, transformation, sorted(), iteration and enumerate().
+
+Question 4 – Process a Nested List
+Given a 3 × 3 matrix:
+Print its second row.
+Access the middle element.
+Calculate the sum of every row.
+Calculate the sum of all elements.
+Convert the nested list into a single list.
+Answer:
+matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+
+print("Second row:", matrix[1])
+print("Middle element:", matrix[1][1])
+
+total = 0
+flattened = []
+
+for index, row in enumerate(matrix):
+    print(f"Row {index + 1} sum:", sum(row))
+
+    for value in row:
+        total += value
+        flattened.append(value)
+
+print("Total:", total)
+print("Flattened:", flattened)
+Output:
+Second row: [4, 5, 6]
+Middle element: 5
+Row 1 sum: 6
+Row 2 sum: 15
+Row 3 sum: 24
+Total: 45
+Flattened: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+Concepts covered: Nested lists, multidimensional indexing, nested loops, aggregation and flattening.
+
+Question 5 – Build a Chat History Manager for an AI Chatbot
+Create a program that:
+Continuously accepts user messages.
+Removes unnecessary surrounding spaces.
+Skips empty messages.
+Stores valid messages in a list.
+Stops when the user enters exit.
+Prints the complete conversation history.
+Displays the last two messages.
+Creates a backup without modifying the original history.
+Answer:
+history = []
+
+while True:
+    message = input("You: ").strip()
+
+    if message.lower() == "exit":
+        print("Bot: Goodbye!")
+        break
+
+    if not message:
+        print("Bot: Please enter a valid message")
+        continue
+
+    history.append(message)
+    print("Bot: Message saved")
+
+print("Total messages:", len(history))
+print("Chat history:", history)
+print("Last two messages:", history[-2:])
+
+backup = history.copy()
+backup.append("Backup completed")
+
+print("Original:", history)
+print("Backup:", backup)
+Output:
+You: Hello
+Bot: Message saved
+You: What is AI?
+Bot: Message saved
+You: Teach me Python
+Bot: Message saved
+You: exit
+Bot: Goodbye!
+Total messages: 3
+Chat history: ['Hello', 'What is AI?', 'Teach me Python']
+Last two messages: ['What is AI?', 'Teach me Python']
+Original: ['Hello', 'What is AI?', 'Teach me Python']
+Backup: ['Hello', 'What is AI?', 'Teach me Python', 'Backup completed']
+Concepts covered: Lists, loops, conditional statements, string methods, append(), slicing, copying and input validation.
+Project connection: This is a foundation for conversation history management in your AI Intelligence Platform. The messages are currently stored only in memory and will be lost when the program closes.
+
+
+🎤 INTERVIEW QUESTIONS & ANSWERS
+Q1. What is a list in Python?
+Answer: A list is an ordered, mutable collection that can store multiple elements, including duplicate values and different data types.
+
+Q2. Are lists mutable?
+Answer: Yes. We can add, remove and update elements after creating a list.
+numbers = [10, 20, 30]
+
+numbers[0] = 100
+
+print(numbers)
+Output:
+[100, 20, 30]
+
+Q3. What is the difference between append() and extend()?
+Answer:
+append() adds its argument as a single element.
+extend() adds each element from an iterable individually.
+a = [1, 2]
+a.append([3, 4])
+b = [1, 2]
+b.extend([3, 4])
+print(a)
+print(b)
+Output:
+[1, 2, [3, 4]]
+[1, 2, 3, 4]
+
+Q4. What is the difference between remove(), pop() and del?
+Operation
+Purpose
+Returns removed value?
+remove(value)
+Removes first matching value
+No
+pop(index)
+Removes an element by index
+Yes
+del
+Deletes elements by index or slice
+No
+
+Example:
+numbers = [10, 20, 30, 40]
+
+numbers.remove(20)
+print(numbers)
+
+print(numbers.pop(1))
+
+del numbers[0]
+print(numbers)
+Output:
+[10, 30, 40]
+30
+[40]
+
+Q5. What is the difference between sort() and sorted()?
+Answer:
+sort()
+sorted()
+List method
+Built-in function
+Modifies the original list
+Returns a new sorted list
+Returns None
+Returns a list
+Works on lists
+Works on iterables
+
+Example:
+numbers = [30, 10, 20]
+
+result = sorted(numbers)
+
+print(numbers)
+print(result)
+
+numbers.sort()
+
+print(numbers)
+Output:
+[30, 10, 20]
+[10, 20, 30]
+[10, 20, 30]
+
+Q6. Can a list contain different data types?
+Answer: Yes. A Python list can contain integers, strings, floats, Boolean values and even other lists.
+data = [10, "Python", True, 3.14]
+
+print(data)
+Output:
+[10, 'Python', True, 3.14]
+
+Q7. What is list comprehension?
+Answer: List comprehension is a concise way of creating a new list by iterating over an iterable and optionally applying a condition.
+result = [n * 2 for n in range(1, 5)]
+
+print(result)
+Output:
+[2, 4, 6, 8]
+
+Q8. What is the difference between a list and a tuple?
+Answer:
+List
+Tuple
+Mutable
+Immutable
+Uses square brackets []
+Commonly uses parentheses ()
+Supports append() and remove()
+Does not support these methods
+Suitable for changing collections
+Suitable for fixed collections
+
+Example:
+numbers = [1, 2, 3]
+values = (1, 2, 3)
+
+print(type(numbers))
+print(type(values))
+Output:
+<class 'list'>
+<class 'tuple'>
+
+Q9. What is a shallow copy?
+Answer: A shallow copy creates a new outer list but shares references to the objects stored inside the original list.
+a = [[1, 2], [3, 4]]
+
+b = a.copy()
+b[0].append(5)
+
+print(a)
+print(b)
+Output:
+[[1, 2, 5], [3, 4]]
+[[1, 2, 5], [3, 4]]
+Explanation: Both lists still reference the same inner lists.
+
+Q10. What is a deep copy?
+Answer: A deep copy recursively copies nested objects so that changes to copied nested lists do not affect the original.
+import copy
+
+a = [[1, 2], [3, 4]]
+
+b = copy.deepcopy(a)
+b[0].append(5)
+
+print(a)
+print(b)
+Output:
+[[1, 2], [3, 4]]
+[[1, 2, 5], [3, 4]]
+
+Q11. How do you remove duplicate elements from a list?
+Answer: We can use a loop and the membership operator to remove duplicates while maintaining their original order.
+numbers = [10, 20, 10, 30, 20]
+unique = []
+
+for number in numbers:
+    if number not in unique:
+        unique.append(number)
+
+print(unique)
+Output:
+[10, 20, 30]
+
+Q12. What is the time complexity of common list operations?
+Answer:
+Operation
+Time Complexity
+Access by index
+O(1)
+Update by index
+O(1)
+append()
+O(1) amortized
+pop() from the end
+O(1)
+insert() at the beginning
+O(N)
+remove()
+O(N)
+Search using in
+O(N)
+len()
+O(1)
+reverse()
+O(N)
+copy()
+O(N)
+sort()
+O(N log N) worst case
+
+Explanation: Python lists are implemented as dynamic arrays in CPython. Accessing an index is fast, but inserting or removing elements near the beginning may require shifting other elements.
+
+📌 QUICK REVISION CHEAT SHEET
+Concept
+Example
+Create a list
+numbers = [1, 2, 3]
+First element
+numbers[0]
+Last element
+numbers[-1]
+Update element
+numbers[0] = 100
+Add one element
+numbers.append(4)
+Add multiple elements
+numbers.extend([4, 5])
+Insert element
+numbers.insert(1, 10)
+Remove by value
+numbers.remove(2)
+Remove by index
+numbers.pop(1)
+Delete element
+del numbers[0]
+Reverse list
+numbers.reverse()
+Sort list
+numbers.sort()
+Descending sort
+numbers.sort(reverse=True)
+New sorted list
+sorted(numbers)
+Clear list
+numbers.clear()
+Count occurrences
+numbers.count(2)
+Find index
+numbers.index(2)
+Copy list
+numbers.copy()
+List length
+len(numbers)
+Maximum value
+max(numbers)
+Minimum value
+min(numbers)
+Sum
+sum(numbers)
+Slicing
+numbers[1:3]
+Reverse using slicing
+numbers[::-1]
+Membership check
+2 in numbers
+Concatenation
+a + b
+Repetition
+numbers * 2
+Index and value
+enumerate(numbers)
+Nested list
+[[1, 2], [3, 4]]
+List comprehension
+[n * 2 for n in numbers]
+Filter elements
+[n for n in numbers if n > 2]
+
