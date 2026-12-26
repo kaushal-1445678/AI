@@ -1,0 +1,630 @@
+Day 2 – Build Our First Chatbot API
+Project 1: Python REST API Backend
+Day 2 of 300Beginner level · 60 minutes
+1. What will we build today?
+Yesterday, we created our FastAPI backend. Today, we will make our backend capable of receiving a user's message, processing it and returning a chatbot response.
+User input:
+{
+    "message": "Hello AI"
+}
+Expected response:
+{
+    "user_message": "Hello AI",
+    "ai_response": "You said: Hello AI",
+    "status": "success"
+}
+Currently, our chatbot will return a predefined response. Later, we will replace this logic with an actual AI model.
+2. Today's architecture
+3. Concepts we will learn
+Concept
+Why we need it
+Variables
+Store user messages
+Data types
+Define different types of information
+Functions
+Process messages
+Classes and objects
+Define request structures
+JSON
+Exchange information
+GET and POST
+Communicate with the backend
+Pydantic
+Validate incoming data
+
+4. Python variables and data types
+A variable is like a container that stores information.
+Example
+message = "Hello AI"
+username = "Kaushal"
+age = 26
+is_active = True
+
+print(message)
+print(username)
+print(age)
+print(is_active)
+Output:
+Hello AI
+Kaushal
+26
+True
+Common Python data types
+Data type
+Example
+Meaning
+str
+"Hello"
+Text
+int
+26
+Whole number
+float
+10.5
+Decimal number
+bool
+True
+True or false
+list
+["Hi", "Hello"]
+Collection of values
+dict
+{"name": "Kaushal"}
+Key-value pairs
+
+Python vs JavaScript
+// JavaScript
+let message = "Hello AI";
+console.log(message);
+
+# Python
+message = "Hello AI"
+print(message)
+Output in both cases:
+Hello AI
+Python does not require let, const or var to declare variables.
+5. Python functions
+A function is a reusable block of code that performs a specific task.
+Example
+def generate_response(message):
+    return "You said: " + message
+
+response = generate_response("Hello AI")
+
+print(response)
+Output:
+You said: Hello AI
+Explanation
+Code
+Meaning
+def
+Creates a function
+generate_response
+Function name
+message
+Input parameter
+return
+Returns the result
+generate_response("Hello AI")
+Calls the function
+
+Using f-strings
+Python provides an easier way to insert variables into strings.
+def generate_response(message):
+    return f"You said: {message}"
+
+print(generate_response("Hello AI"))
+Output:
+You said: Hello AI
+We will use f-strings throughout our AI project.
+6. Python classes and objects
+A class is a blueprint, while an object is an actual instance created using that blueprint.
+Example
+class User:
+    def __init__(self, name):
+        self.name = name
+
+user1 = User("Kaushal")
+user2 = User("Rahul")
+
+print(user1.name)
+print(user2.name)
+Output:
+Kaushal
+Rahul
+Explanation
+Code
+Meaning
+class User
+Creates a class
+__init__()
+Initializes a new object
+self
+Refers to the current object
+self.name
+Stores the object's name
+User("Kaushal")
+Creates an object
+
+Today, we only need a basic understanding of classes. We will study OOP in detail later.
+7. Understanding JSON
+JSON stands for JavaScript Object Notation. It is a format used to exchange data between applications.
+JSON example
+{
+    "username": "Kaushal",
+    "message": "Hello AI",
+    "is_active": true
+}
+Python dictionary
+data = {
+    "username": "Kaushal",
+    "message": "Hello AI",
+    "is_active": True
+}
+
+print(data["message"])
+Output:
+Hello AI
+Python dictionary vs JSON
+Python
+JSON
+True
+true
+False
+false
+None
+null
+Dictionary object
+Text-based data format
+
+FastAPI automatically handles JSON conversion for our API responses.
+8. GET vs POST requests
+Yesterday, we used GET requests. Today, we will use POST.
+GET Request
+Retrieve information
+Example: Get server status.
+GET /health
+POST Request
+Submit information
+Example: Send a chat message.
+POST /api/chat
+GET
+POST
+Generally retrieves data
+Submits data for processing
+Usually uses URL parameters
+Commonly uses a request body
+Example: Get users
+Example: Send a message
+@app.get()
+@app.post()
+
+9. What is Pydantic?
+Pydantic is a Python library used to validate data.
+Suppose our chatbot expects a message in text format, but the user sends a number instead.
+Pydantic helps us reject invalid input before processing it.
+Example
+from pydantic import BaseModel
+
+class ChatRequest(BaseModel):
+    message: str
+
+request = ChatRequest(message="Hello AI")
+
+print(request.message)
+Output:
+Hello AI
+Explanation
+Code
+Meaning
+BaseModel
+Pydantic's base class for data models
+ChatRequest
+Our request model
+message: str
+Message must be a string
+request.message
+Access the user's message
+
+FastAPI uses Pydantic to validate incoming request bodies automatically.
+Practical Implementation
+10. Step 1 – Open our existing project
+Open your VS Code terminal on macOS.
+cd ~/Desktop/ai-intelligence-platform
+code .
+Move inside the backend folder:
+cd backend
+Activate our existing virtual environment:
+source .venv/bin/activate
+Expected terminal output:
+(.venv) username@MacBook backend %
+We do not need to create a new virtual environment or reinstall FastAPI if Day 1 was completed successfully.
+Pydantic was already installed as a FastAPI dependency.
+11. Step 2 – Folder structure
+We will continue using the same project.
+ai-intelligence-platform
+backend
+.venv
+main.py Update today
+requirements.txt
+.gitignore
+12. Step 3 – Complete updated main.py
+Open backend/main.py and update it with the following code. It includes our two Day 1 endpoints. If you added the optional practice endpoints yesterday, you can keep them as well.
+
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+
+app = FastAPI()
+
+
+# Request model
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1)
+
+
+# Welcome API
+@app.get("/")
+def home():
+    return {
+        "message": "Welcome to AI Intelligence Platform",
+        "status": "Running"
+    }
+
+
+# Health check API
+@app.get("/health")
+def health_check():
+    return {
+        "status": "healthy"
+    }
+
+
+# Generate chatbot response
+def generate_response(message: str):
+    return f"You said: {message}"
+
+
+# Chatbot API
+@app.post("/api/chat")
+def chat(request: ChatRequest):
+
+    user_message = request.message
+
+    ai_response = generate_response(user_message)
+
+    return {
+        "user_message": user_message,
+        "ai_response": ai_response,
+        "status": "success"
+    }
+13. Understand the new code line by line
+A. Import Pydantic
+from pydantic import BaseModel, Field
+BaseModel helps us create a data model. Field allows us to add validation rules.
+B. Create a request model
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1)
+This tells FastAPI that:
+The request must contain a message field.
+The message must be a string.
+The message must contain at least one character.
+C. Create a reusable function
+def generate_response(message: str):
+    return f"You said: {message}"
+This function accepts a message and generates a basic response.
+Later, we will connect our AI model inside this logic.
+D. Create a POST endpoint
+@app.post("/api/chat")
+This creates a new API that accepts POST requests at /api/chat.
+E. Receive the request
+def chat(request: ChatRequest):
+FastAPI reads the incoming JSON, validates it using ChatRequest and passes the validated object to our function.
+F. Extract the message
+user_message = request.message
+Suppose the user sends:
+{
+    "message": "What is Python?"
+}
+The value of user_message becomes:
+What is Python?
+G. Generate a response
+ai_response = generate_response(user_message)
+The function processes the message and returns:
+You said: What is Python?
+H. Return the final response
+return {
+    "user_message": user_message,
+    "ai_response": ai_response,
+    "status": "success"
+}
+FastAPI converts this dictionary into JSON and sends it back to the client.
+14. Step 4 – Run our application
+python -m uvicorn main:app --reload
+Expected output:
+INFO: Uvicorn running on http://127.0.0.1:8000
+INFO: Application startup complete.
+If your server is already running with --reload, simply save main.py. The server should restart automatically.
+15. Step 5 – Test our chatbot using Swagger
+Open:
+http://127.0.0.1:8000/docs
+You should now see three application endpoints:
+FastAPI
+Illustrative Swagger documentation
+GET
+/
+Home
+GET
+/health
+Health Check
+POST
+/api/chat
+Chat
+Click POST /api/chat, select Try it out, enter the message and click Execute.
+Interactive chatbot API simulator
+You can use this simulator to understand how today's backend behaves before testing it on your MacBook.
+POST
+/api/chat
+Local simulation
+Enter your message
+Request body
+{
+"message": "Hello AI"
+}
+Execute
+Server response
+200 OK
+{
+"user_message": "Hello AI",
+"ai_response": "You said: Hello AI",
+"status": "success"
+}
+This simulates the Python logic. It does not connect to your actual local server or an AI model.
+16. Step 6 – Test different inputs
+Test 1 – Valid message
+Input:
+{
+    "message": "What is Python?"
+}
+Output:
+{
+    "user_message": "What is Python?",
+    "ai_response": "You said: What is Python?",
+    "status": "success"
+}
+HTTP status: 200 OK
+Test 2 – Invalid data type
+Input:
+{
+    "message": 123
+}
+Expected output:
+{
+    "detail": [
+        {
+            "type": "string_type",
+            "loc": ["body", "message"],
+            "msg": "Input should be a valid string",
+            "input": 123
+        }
+    ]
+}
+HTTP status: 422 Unprocessable Entity
+Test 3 – Missing message
+Input:
+{}
+Expected output:
+{
+    "detail": [
+        {
+            "type": "missing",
+            "loc": ["body", "message"],
+            "msg": "Field required",
+            "input": {}
+        }
+    ]
+}
+HTTP status: 422 Unprocessable Entity
+Test 4 – Empty message
+Input:
+{
+    "message": ""
+}
+Expected output:
+{
+    "detail": [
+        {
+            "type": "string_too_short",
+            "loc": ["body", "message"],
+            "msg": "String should have at least 1 character",
+            "input": "",
+            "ctx": {
+                "min_length": 1
+            }
+        }
+    ]
+}
+HTTP status: 422 Unprocessable Entity
+These validation errors are automatically generated by FastAPI and Pydantic. Exact error formatting may vary by package version.
+17. Common mistakes and solutions
+Mistake 1 – Forgetting to inherit BaseModel
+Incorrect:
+class ChatRequest:
+    message: str
+This is not a Pydantic model and cannot be used as our request model in the same way.
+Correct:
+class ChatRequest(BaseModel):
+    message: str
+Mistake 2 – Forgetting the f-string prefix
+Incorrect:
+message = "Hello"
+
+print("You said: {message}")
+Output:
+You said: {message}
+Correct:
+message = "Hello"
+
+print(f"You said: {message}")
+Output:
+You said: Hello
+Mistake 3 – Accessing an object like a dictionary
+Incorrect:
+user_message = request["message"]
+Output:
+TypeError: 'ChatRequest' object is not subscriptable
+Correct:
+user_message = request.message
+Other common errors
+Error
+Solution
+405 Method Not Allowed
+Use POST instead of GET
+422 Unprocessable Entity
+Check the request body and data types
+ModuleNotFoundError
+Activate the virtual environment
+404 Not Found
+Check the /api/chat URL
+NameError: BaseModel
+Import BaseModel from Pydantic
+
+Practice Questions with Answers
+Question 1 – Variables and f-strings
+Create two variables containing a username and a message. Print them together.
+Answer:
+username = "Kaushal"
+message = "Hello AI"
+
+print(f"{username} says: {message}")
+Output:
+Kaushal says: Hello AI
+Question 2 – Functions
+Create a function that accepts a message and returns it in uppercase.
+Answer:
+def process_message(message):
+    return message.upper()
+
+print(process_message("hello ai"))
+Output:
+HELLO AI
+Question 3 – Classes and objects
+Create a class called ChatMessage that stores a user's message.
+Answer:
+class ChatMessage:
+    def __init__(self, message):
+        self.message = message
+
+chat = ChatMessage("Hello AI")
+
+print(chat.message)
+Output:
+Hello AI
+Question 4 – Create a POST API
+Create an /api/echo endpoint that returns the same message received from the user.
+Answer:
+@app.post("/api/echo")
+def echo(request: ChatRequest):
+    return {
+        "message": request.message
+    }
+Input:
+{
+    "message": "Learning Python"
+}
+Output:
+{
+    "message": "Learning Python"
+}
+Add this endpoint to your existing main.py file and test it using Swagger.
+Question 5 – Create a personalized chatbot API
+Create an endpoint that accepts a username and a message and returns a personalized response.
+Answer:
+class PersonalChatRequest(BaseModel):
+    username: str = Field(min_length=1)
+    message: str = Field(min_length=1)
+
+
+@app.post("/api/personal-chat")
+def personal_chat(request: PersonalChatRequest):
+
+    response = (
+        f"Hello {request.username}, "
+        f"you said: {request.message}"
+    )
+
+    return {
+        "username": request.username,
+        "message": request.message,
+        "response": response
+    }
+Input:
+{
+    "username": "Kaushal",
+    "message": "I want to learn AI"
+}
+Output:
+{
+    "username": "Kaushal",
+    "message": "I want to learn AI",
+    "response": "Hello Kaushal, you said: I want to learn AI"
+}
+Interview Questions with Answers
+No.
+Question
+Answer
+1
+What is a variable?
+A named reference used to store or access a value.
+2
+What is a function?
+A reusable block of code that performs a specific task.
+3
+What is an f-string?
+A formatted string that allows us to insert variables directly.
+4
+What is a class?
+A blueprint used to create objects.
+5
+What is an object?
+An instance of a class.
+6
+What is self?
+A reference to the current object.
+7
+What is __init__?
+A special method used to initialize an object.
+8
+What is Pydantic?
+A Python library for data validation and serialization.
+9
+What is BaseModel?
+A Pydantic base class used to define data models.
+10
+What is a POST request?
+An HTTP request used to submit data for processing.
+11
+What is a request body?
+Data sent by the client inside an HTTP request.
+12
+What is HTTP 422?
+The server understands the request but cannot process its content, commonly because of validation errors.
+13
+What is JSON serialization?
+Converting an object into JSON-formatted data.
+14
+How does FastAPI validate requests?
+It uses type annotations and Pydantic models to validate incoming data.
+15
+What is a Python type hint?
+An annotation indicating the expected data type of a variable, parameter or return value.
+
+Output-based interview question
+Question: What will be the output?
+def chat(message: str):
+    return f"AI: {message}"
+
+print(chat("Hello"))
+Answer:
+AI: Hello
+The function receives "Hello" and inserts it into the formatted string.

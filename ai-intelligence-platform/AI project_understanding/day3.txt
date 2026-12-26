@@ -1,0 +1,592 @@
+DAY 3
+Day 3 – Python Strings & Chat Message Processing
+Project 1: Python REST API Backend | AI Intelligence Platform
+Day 3 of 300Beginner level · 60 minutes
+1. What will we build today?
+On Day 2, we created our first chatbot API, /api/chat.
+
+However, our chatbot currently has some limitations:
+- It accepts messages containing only spaces.
+- It does not remove unnecessary spaces.
+- It does not limit message length.
+- It does not calculate message statistics.
+- It does not recognize basic greetings.
+Today, we will solve these problems using Python strings and string methods.
+Before and after today's implementation
+Day 2 – Basic chatbot
+User input"   Hello AI   "
+
+Response"You said:    Hello AI   "
+
+
+
+Day 3 – Improved chatbot
+User input"   Hello AI   "
+
+ResponseHello! How can I help you?
+Characters: 8 · Words: 2
+
+
+2. Today's learning topics
+Topic	Purpose in our project
+Strings	Store user messages
+Indexing	Access individual characters
+Slicing	Extract parts of messages
+len()	Calculate message length
+strip()	Remove unnecessary spaces
+lower()	Normalize messages for comparison
+upper()	Convert text to uppercase
+replace()	Replace unwanted text
+split()	Separate and count words
+join()	Combine words
+in operator	Detect words or phrases
+Input validation	Reject invalid messages
+Part 1 – Learn Python Strings
+3. What is a string?
+A string is a sequence of characters used to store text.
+
+In our AI application, user messages, AI responses and prompts will generally be strings.
+message = "Hello AI"
+
+print(message)
+print(type(message))
+
+
+Output:
+Hello AI
+<class 'str'>
+
+
+Python vs JavaScript
+JavaScript	Python
+"let message = ""Hello"""	"message = ""Hello"""
+message.length	len(message)
+message.toLowerCase()	message.lower()
+message.toUpperCase()	message.upper()
+message.trim()	message.strip()
+"message.includes(""Hi"")"	"""Hi"" in message"
+4. String indexing
+Indexing allows us to access an individual character from a string.
+
+Python indexing starts from zero.
+Positive indexing starts from 0. Negative indexing starts from -1 at the last character. A space is also a character.
+Example
+message = "Hello AI"
+
+print(message[0])
+print(message[1])
+print(message[-1])
+print(message[-2])
+
+
+Output:
+H
+e
+I
+A
+
+
+5. String slicing
+Slicing means extracting a specific portion of a string.
+
+Syntax:
+string[start:end:step]
+
+
+Parameter	Meaning
+start	Starting index, included
+end	Ending index, excluded
+step	Number of positions to move
+Example
+message = "Hello AI"
+
+print(message[0:5])
+print(message[6:8])
+print(message[:5])
+print(message[6:])
+print(message[::-1])
+
+
+Output:
+Hello
+AI
+Hello
+AI
+IA olleH
+
+
+Interactive string slicing
+Enter a string
+0H
+
+
+1e
+
+
+2l
+
+
+3l
+
+
+4o
+
+
+5␣
+
+
+6A
+
+
+7I
+
+
+
+Start index0
+
+End index5
+
+Python codemessage = "Hello AI"
+print(message[0:5])
+Output"Hello"
+
+In our project, slicing will help us create message previews.
+6. Finding string length – len()
+The len() function returns the total number of characters in a string, including spaces.
+message = "Hello AI"
+
+print(len(message))
+
+
+Output:
+8
+
+
+We will use this function to calculate message length and prevent excessively long messages.
+7. Important string methods
+A. lower() – Convert to lowercase
+message = "HELLO AI"
+
+print(message.lower())
+
+
+Output:
+hello ai
+
+
+B. upper() – Convert to uppercase
+message = "hello ai"
+
+print(message.upper())
+
+
+Output:
+HELLO AI
+
+
+C. strip() – Remove surrounding spaces
+message = "   Hello AI   "
+
+print(message.strip())
+
+
+Output:
+Hello AI
+
+
+strip() removes whitespace from the beginning and end of a string, not from the middle.
+D. replace() – Replace text
+message = "Hello JavaScript"
+
+print(message.replace("JavaScript", "Python"))
+
+
+Output:
+Hello Python
+
+
+E. split() – Convert a string into a list
+message = "I am learning Python"
+
+words = message.split()
+
+print(words)
+print(len(words))
+
+
+Output:
+['I', 'am', 'learning', 'Python']
+4
+
+
+We can use split() and len() together to calculate the number of words in a message.
+F. join() – Combine strings
+words = ["I", "love", "AI"]
+
+message = " ".join(words)
+
+print(message)
+
+
+Output:
+I love AI
+
+
+G. startswith() and endswith()
+message = "Hello AI"
+
+print(message.startswith("Hello"))
+print(message.endswith("AI"))
+
+
+Output:
+True
+True
+
+
+H. The in operator
+It checks whether a substring exists inside another string.
+message = "I am learning Python"
+
+print("Python" in message)
+print("Java" in message)
+
+
+Output:
+True
+False
+
+
+String methods summary
+Method	Input	Output
+lower()	"""HELLO"""	"""hello"""
+upper()	"""hello"""	"""HELLO"""
+strip()	"""  Hello  """	"""Hello"""
+"replace(""AI"", ""Python"")"	"""Hello AI"""	"""Hello Python"""
+split()	"""Hello AI"""	"[""Hello"", ""AI""]"
+""" "".join(words)"	"[""Hello"", ""AI""]"	"""Hello AI"""
+"startswith(""Hello"")"	"""Hello AI"""	True
+"endswith(""AI"")"	"""Hello AI"""	True
+len()	"""Hello AI"""	8
+8. String immutability
+Python strings are immutable. This means we cannot directly change an individual character of an existing string.
+
+Incorrect:
+message = "Hello"
+
+message[0] = "Y"
+
+
+Output:
+TypeError: 'str' object does not support item assignment
+
+
+Correct:
+message = "Hello"
+
+message = "Y" + message[1:]
+
+print(message)
+
+
+Output:
+Yello
+
+
+We create a new string instead of modifying the original string.
+
+Practical Project Implementation
+9. Today's architecture
+10. Step 1 – Open our existing project
+Open your VS Code terminal on macOS.
+cd ~/Desktop/ai-intelligence-platform/backend
+Activate our existing virtual environment:
+source .venv/bin/activate
+Expected output:
+(.venv) username@MacBook backend %
+No new packages are required today.
+I am assuming your Day 1 and Day 2 backend setup is working. If you haven't completed it, finish those steps before replacing the code.
+11. Step 2 – Folder structure
+We will continue working inside the same main.py file.
+ai-intelligence-platform/
+│
+├── backend/
+│   ├── .venv/
+│   ├── main.py           ← Update today
+│   └── requirements.txt
+│
+└── .gitignore
+Later, we will divide our code into separate files to make the project more professional and maintainable.
+12. Step 3 – Complete updated main.py
+Replace your existing main.py with the following code. You can also retain any additional practice endpoints you created on previous days.
+
+from fastapi import FastAPI
+from pydantic import BaseModel, StringConstraints
+from typing import Annotated
+
+app = FastAPI()
+
+
+# Request model with validation
+class ChatRequest(BaseModel):
+    message: Annotated[
+        str,
+        StringConstraints(
+            strip_whitespace=True,
+            min_length=1,
+            max_length=1000
+        )
+    ]
+
+
+# Welcome API
+@app.get("/")
+def home():
+    return {
+        "message": "Welcome to AI Intelligence Platform",
+        "status": "Running"
+    }
+
+
+# Health check API
+@app.get("/health")
+def health_check():
+    return {
+        "status": "healthy"
+    }
+
+
+# Analyze the user's message
+def analyze_message(message: str):
+    return {
+        "character_count": len(message),
+        "word_count": len(message.split()),
+        "preview": message[:30]
+    }
+
+
+# Generate chatbot response
+def generate_response(message: str):
+
+    normalized_message = message.lower()
+
+    if normalized_message in ["hello", "hi", "hey", "hello ai"]:
+        return "Hello! How can I help you?"
+
+    elif normalized_message in ["bye", "goodbye"]:
+        return "Goodbye! Have a great day."
+
+    elif normalized_message == "who are you?":
+        return "I am your AI Intelligence Assistant."
+
+    else:
+        return f"You said: {message}"
+
+
+# Chatbot API
+@app.post("/api/chat")
+def chat(request: ChatRequest):
+
+    user_message = request.message
+
+    message_details = analyze_message(user_message)
+
+    ai_response = generate_response(user_message)
+
+    return {
+        "user_message": user_message,
+        "ai_response": ai_response,
+        "message_details": message_details,
+        "status": "success"
+    }
+13. Understand the new code line by line
+A. Import StringConstraints and Annotated
+from pydantic import BaseModel, StringConstraints
+from typing import Annotated
+
+Component
+Purpose
+BaseModel
+Creates our request model
+StringConstraints
+Adds rules to a string
+Annotated
+Attaches additional information and validation rules to a data type
+
+B. Validate the incoming message
+class ChatRequest(BaseModel):
+    message: Annotated[
+        str,
+        StringConstraints(
+            strip_whitespace=True,
+            min_length=1,
+            max_length=1000
+        )
+    ]
+We are defining three validation rules.
+Rule
+Meaning
+strip_whitespace=True
+Remove surrounding whitespace
+min_length=1
+Reject empty messages after cleaning
+max_length=1000
+Reject messages longer than 1,000 characters after cleaning
+
+Example input:
+{
+    "message": "   Hello AI   "
+}
+Validated message:
+Hello AI
+The 1,000-character limit is our initial application design choice. It is not an AI model's actual token limit.
+C. Analyze the message
+def analyze_message(message: str):
+    return {
+        "character_count": len(message),
+        "word_count": len(message.split()),
+        "preview": message[:30]
+    }
+This function calculates three things.
+Code
+Purpose
+len(message)
+Count characters
+len(message.split())
+Count whitespace-separated words
+message[:30]
+Extract the first 30 characters
+
+Example:
+print(analyze_message("I am learning Python"))
+Output:
+{
+    'character_count': 20,
+    'word_count': 4,
+    'preview': 'I am learning Python'
+}
+D. Normalize the message
+normalized_message = message.lower()
+This converts the message to lowercase so that our chatbot can recognize greetings regardless of capitalization.
+message = "HELLO AI"
+
+print(message.lower())
+Output:
+hello ai
+We preserve the original capitalization in user_message.
+E. Recognize greetings
+if normalized_message in ["hello", "hi", "hey", "hello ai"]:
+    return "Hello! How can I help you?"
+This checks whether the complete normalized message matches any of the greetings in our list.
+If a match is found, we return a greeting.
+F. Recognize other messages
+elif normalized_message in ["bye", "goodbye"]:
+    return "Goodbye! Have a great day."
+
+elif normalized_message == "who are you?":
+    return "I am your AI Intelligence Assistant."
+elif means that Python checks another condition if the previous condition was false.
+G. Handle all remaining messages
+else:
+    return f"You said: {message}"
+If none of the conditions match, the chatbot returns the user's message with a prefix.
+H. Combine everything inside our API
+@app.post("/api/chat")
+def chat(request: ChatRequest):
+
+    user_message = request.message
+
+    message_details = analyze_message(user_message)
+
+    ai_response = generate_response(user_message)
+
+    return {
+        "user_message": user_message,
+        "ai_response": ai_response,
+        "message_details": message_details,
+        "status": "success"
+    }
+The API receives the validated message, calls our two reusable functions and returns the final JSON response.
+Our chatbot is still rule-based. It does not use an actual AI model yet.
+14. Step 4 – Run our backend
+python -m uvicorn main:app --reload
+Expected output:
+INFO: Uvicorn running on http://127.0.0.1:8000
+INFO: Application startup complete.
+Open Swagger:
+http://127.0.0.1:8000/docs
+Select POST /api/chat → Try it out → Enter JSON → Execute.
+15. Step 5 – Test our improved chatbot
+Test 1 – Greeting with unnecessary spaces
+Input:
+{
+    "message": "   HELLO AI   "
+}
+Output:
+{
+    "user_message": "HELLO AI",
+    "ai_response": "Hello! How can I help you?",
+    "message_details": {
+        "character_count": 8,
+        "word_count": 2,
+        "preview": "HELLO AI"
+    },
+    "status": "success"
+}
+HTTP status: 200 OK
+Test 2 – Normal message
+Input:
+{
+    "message": "I am learning Python"
+}
+Output:
+{
+    "user_message": "I am learning Python",
+    "ai_response": "You said: I am learning Python",
+    "message_details": {
+        "character_count": 20,
+        "word_count": 4,
+        "preview": "I am learning Python"
+    },
+    "status": "success"
+}
+Test 3 – Goodbye message
+Input:
+{
+    "message": "BYE"
+}
+Output:
+{
+    "user_message": "BYE",
+    "ai_response": "Goodbye! Have a great day.",
+    "message_details": {
+        "character_count": 3,
+        "word_count": 1,
+        "preview": "BYE"
+    },
+    "status": "success"
+}
+Test 4 – Message containing only spaces
+Input:
+{
+    "message": "     "
+}
+Expected output:
+{
+    "detail": [
+        {
+            "type": "string_too_short",
+            "loc": ["body", "message"],
+            "msg": "String should have at least 1 character",
+            "input": "     ",
+            "ctx": {
+                "min_length": 1
+            }
+        }
+    ]
+}
+HTTP status: 422 Unprocessable Entity
+Test 5 – Message longer than 1,000 characters
+Expected result: HTTP 422 validation error with type string_too_long.
+Exact validation error formatting can vary depending on your installed Pydantic version.
+
