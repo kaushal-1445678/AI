@@ -1,7 +1,7 @@
 
 from fastapi import FastAPI
 from pydantic import BaseModel, StringConstraints
-from typing import Annotated
+from typing import Annotated, Literal
 
 app = FastAPI()
 
@@ -67,10 +67,20 @@ def generate_response(message: str):
     elif normalized_message == "who are you?":
         return "I am your AI Intelligence Assistant."
 
+    elif "python" in normalized_message:
+        return "Python is a popular programming language used in AI."
+
+    elif "fastapi" in normalized_message:
+        return "FastAPI is a Python framework for building APIs."
+
+    elif "help" in normalized_message:
+        return "I can help you learn Python, FastAPI and AI."
+
     else:
         return f"You said: {message}"
 
-# Store a message in conversation history
+
+# Save message
 def save_message(role: str, content: str):
 
     message = {
@@ -79,7 +89,6 @@ def save_message(role: str, content: str):
     }
 
     conversation_history.append(message)
-
 
 
 # Chatbot API
@@ -104,7 +113,8 @@ def chat(request: ChatRequest):
         "status": "success"
     }
 
-# Retrieve conversation history
+
+# Get conversation history
 @app.get("/api/history")
 def get_history():
 
@@ -113,6 +123,7 @@ def get_history():
         "history": conversation_history,
         "status": "success"
     }
+
 
 # Clear conversation history
 @app.delete("/api/history")
@@ -123,5 +134,86 @@ def clear_history():
     return {
         "message": "Conversation history cleared successfully",
         "total_messages": len(conversation_history),
+        "status": "success"
+    }
+
+
+# Filter history by role
+@app.get("/api/history/filter")
+def filter_history(role: Literal["user", "assistant"]):
+
+    filtered_messages = []
+
+    for message in conversation_history:
+
+        if message["role"] == role:
+            filtered_messages.append(message)
+
+    return {
+        "role": role,
+        "total_messages": len(filtered_messages),
+        "messages": filtered_messages,
+        "status": "success"
+    }
+
+
+# Search conversation history
+@app.get("/api/history/search")
+def search_history(
+    keyword: Annotated[
+        str,
+        StringConstraints(
+            strip_whitespace=True,
+            min_length=1
+        )
+    ]
+):
+
+    matched_messages = []
+
+    normalized_keyword = keyword.lower()
+
+    for message in conversation_history:
+
+        content = message["content"].lower()
+
+        if normalized_keyword in content:
+            matched_messages.append(message)
+
+    return {
+        "keyword": keyword,
+        "total_matches": len(matched_messages),
+        "messages": matched_messages,
+        "status": "success"
+    }
+
+
+# Calculate conversation statistics
+@app.get("/api/history/stats")
+def get_statistics():
+
+    user_count = 0
+    assistant_count = 0
+    total_words = 0
+    total_characters = 0
+
+    for message in conversation_history:
+
+        if message["role"] == "user":
+            user_count += 1
+
+        elif message["role"] == "assistant":
+            assistant_count += 1
+
+        total_words += len(message["content"].split())
+
+        total_characters += len(message["content"])
+
+    return {
+        "total_messages": len(conversation_history),
+        "user_messages": user_count,
+        "assistant_messages": assistant_count,
+        "total_words": total_words,
+        "total_characters": total_characters,
         "status": "success"
     }
